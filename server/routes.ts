@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { analyzeFoodForJess } from "./anthropic";
-import { checkFoodRequestSchema } from "@shared/schema";
+import { checkFoodRequestSchema, insertFavoriteSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/check-food", async (req, res) => {
@@ -43,6 +43,57 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error fetching food checks:", error);
       res.status(500).json({ 
         error: "Failed to fetch food check history." 
+      });
+    }
+  });
+
+  app.post("/api/favorites", async (req, res) => {
+    try {
+      const validation = insertFavoriteSchema.safeParse(req.body);
+      if (!validation.success) {
+        return res.status(400).json({ 
+          error: "Invalid request", 
+          details: validation.error.errors 
+        });
+      }
+
+      const existing = await storage.getFavoriteByName(validation.data.foodName);
+      if (existing) {
+        return res.status(409).json({ 
+          error: "This food is already in your favorites." 
+        });
+      }
+
+      const favorite = await storage.createFavorite(validation.data);
+      res.json(favorite);
+    } catch (error) {
+      console.error("Error adding favorite:", error);
+      res.status(500).json({ 
+        error: "Failed to add favorite. Please try again." 
+      });
+    }
+  });
+
+  app.get("/api/favorites", async (req, res) => {
+    try {
+      const favs = await storage.getFavorites();
+      res.json(favs);
+    } catch (error) {
+      console.error("Error fetching favorites:", error);
+      res.status(500).json({ 
+        error: "Failed to fetch favorites." 
+      });
+    }
+  });
+
+  app.delete("/api/favorites/:id", async (req, res) => {
+    try {
+      await storage.deleteFavorite(req.params.id);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting favorite:", error);
+      res.status(500).json({ 
+        error: "Failed to delete favorite. Please try again." 
       });
     }
   });

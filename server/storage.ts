@@ -1,34 +1,58 @@
-import { type FoodCheck, type InsertFoodCheck } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type FoodCheck, type InsertFoodCheck, type Favorite, type InsertFavorite, foodChecks, favorites } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   createFoodCheck(check: InsertFoodCheck): Promise<FoodCheck>;
   getFoodChecks(): Promise<FoodCheck[]>;
+  createFavorite(favorite: InsertFavorite): Promise<Favorite>;
+  getFavorites(): Promise<Favorite[]>;
+  deleteFavorite(id: string): Promise<void>;
+  getFavoriteByName(foodName: string): Promise<Favorite | undefined>;
 }
 
-export class MemStorage implements IStorage {
-  private foodChecks: Map<string, FoodCheck>;
-
-  constructor() {
-    this.foodChecks = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async createFoodCheck(insertCheck: InsertFoodCheck): Promise<FoodCheck> {
-    const id = randomUUID();
-    const foodCheck: FoodCheck = {
-      ...insertCheck,
-      id,
-      checkedAt: new Date(),
-      educationalTips: insertCheck.educationalTips || null,
-    };
-    this.foodChecks.set(id, foodCheck);
+    const [foodCheck] = await db
+      .insert(foodChecks)
+      .values(insertCheck)
+      .returning();
     return foodCheck;
   }
 
   async getFoodChecks(): Promise<FoodCheck[]> {
-    return Array.from(this.foodChecks.values())
-      .sort((a, b) => b.checkedAt.getTime() - a.checkedAt.getTime());
+    return await db
+      .select()
+      .from(foodChecks)
+      .orderBy(desc(foodChecks.checkedAt));
+  }
+
+  async createFavorite(insertFavorite: InsertFavorite): Promise<Favorite> {
+    const [favorite] = await db
+      .insert(favorites)
+      .values(insertFavorite)
+      .returning();
+    return favorite;
+  }
+
+  async getFavorites(): Promise<Favorite[]> {
+    return await db
+      .select()
+      .from(favorites)
+      .orderBy(desc(favorites.addedAt));
+  }
+
+  async deleteFavorite(id: string): Promise<void> {
+    await db.delete(favorites).where(eq(favorites.id, id));
+  }
+
+  async getFavoriteByName(foodName: string): Promise<Favorite | undefined> {
+    const [favorite] = await db
+      .select()
+      .from(favorites)
+      .where(eq(favorites.foodName, foodName));
+    return favorite || undefined;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

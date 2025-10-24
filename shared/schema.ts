@@ -31,3 +31,17 @@ export interface CheckFoodResponse {
   explanation: string;
   educationalTips: string[];
 }
+
+export const favorites = pgTable("favorites", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  foodName: text("food_name").notNull().unique(),
+  addedAt: timestamp("added_at").defaultNow().notNull(),
+});
+
+export const insertFavoriteSchema = createInsertSchema(favorites).omit({
+  id: true,
+  addedAt: true,
+});
+
+export type InsertFavorite = z.infer<typeof insertFavoriteSchema>;
+export type Favorite = typeof favorites.$inferSelect;
