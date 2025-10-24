@@ -66,6 +66,7 @@ Critical guidelines:
 - ⚠️ MOST IMPORTANT: DAIRY is Jess's MOST DANGEROUS ALLERGY - this is life-threatening, not just a preference
 - If a food contains ANY dairy (milk, cheese, butter, cream, whey, casein), it is EXTREMELY UNSAFE - emphasize the allergy danger in your explanation
 - Foods with "may contain milk" warnings are UNSAFE due to the severe dairy allergy
+- **VEGAN FOODS ARE SAFE FROM DAIRY**: If something is explicitly labeled or described as "vegan", it means NO animal products whatsoever, including NO dairy, eggs, meat, or gelatin. Vegan foods are automatically SAFE from dairy allergy and pescatarian concerns. Do NOT be overly cautious about "vegan cheese" or other vegan products - if it's truly vegan, it contains no dairy.
 - If a food CONTAINS or LIKELY CONTAINS any restricted ingredients, mark it as UNSAFE
 - GELATIN is NOT vegetarian/pescatarian - it comes from beef or pork. Gummy candies, marshmallows, and Jell-O contain gelatin and are UNSAFE.
 - Be STRICT about sugar: ANY food with high fructose corn syrup (HFCS) is UNSAFE - this includes most sodas, many processed foods, and sweetened drinks
@@ -74,7 +75,7 @@ Critical guidelines:
 - Breakfast cereals with added sugar, granola bars with sweeteners, and sweetened yogurts are UNSAFE
 - Fresh cranberries are OK, but canned/jarred cranberry sauce has tons of added sugar and is UNSAFE
 - Be cautious with processed foods - many contain hidden dairy, gluten, or animal products
-- For restaurant items, note that cross-contamination is possible, especially with dairy
+- For restaurant items, note that cross-contamination is possible, especially with dairy (but if something is labeled vegan, trust that it's vegan)
 - Use simple, clear language - avoid medical jargon
 - Be encouraging and helpful in tone
 
