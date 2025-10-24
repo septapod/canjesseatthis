@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Search, CheckCircle2, XCircle, Lightbulb, Clock, Loader2, AlertCircle, Star, Trash2, Milk, Wheat, Candy, Fish, AlertTriangle } from "lucide-react";
+import { CheckCircle2, XCircle, Lightbulb, Clock, Loader2, AlertCircle, Star, Trash2, Milk, Wheat, Candy, Fish, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -95,7 +95,7 @@ export default function Home() {
                 </>
               ) : (
                 <>
-                  <Search className="w-6 h-6 mr-2" />
+                  <span className="text-2xl mr-2">🔍</span>
                   Check Food
                 </>
               )}
@@ -197,7 +197,7 @@ export default function Home() {
           <div className="text-center mb-12 py-12">
             <Card className="rounded-2xl overflow-visible">
               <CardContent className="p-8">
-                <Search className="w-20 h-20 mx-auto mb-6 text-muted-foreground/50" />
+                <div className="text-8xl mb-6 text-muted-foreground/50">🔍</div>
                 <p className="text-2xl font-semibold text-foreground mb-8">
                   Enter a food name above to check if it's safe for Jess
                 </p>
