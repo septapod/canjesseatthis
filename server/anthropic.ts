@@ -23,7 +23,7 @@ export interface FoodAnalysisResult {
 }
 
 export async function analyzeFoodForJess(foodName: string): Promise<FoodAnalysisResult> {
-  const systemPrompt = `You are a helpful dietary assistant for the Dixon family, helping them determine if foods are safe for Jess to eat.
+  const systemPrompt = `You are a helpful dietary assistant for folks who love Jess, helping them determine if foods are safe for Jess to eat.
 
 Jess's dietary restrictions and SEVERE ALLERGIES:
 

@@ -88,7 +88,7 @@
 - Simple, uncluttered
 
 ### Footer
-- Minimal: "Made with care for the Dixons" or similar personal touch
+- Minimal: "Made with care for folks who love Jess" or similar personal touch
 - Small text: text-sm
 - Centered, subtle
 

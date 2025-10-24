@@ -1,6 +1,6 @@
 # Can Jess Eat This?
 
-A simple, senior-friendly food checker app designed for the Dixon family to quickly determine if foods are safe for Jess to eat.
+A simple, senior-friendly food checker app designed for folks who love Jess to quickly determine if foods are safe for Jess to eat.
 
 ## Overview
 

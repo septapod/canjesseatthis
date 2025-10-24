@@ -302,7 +302,7 @@ export default function Home() {
       </div>
 
       <footer className="text-center py-8 text-sm text-muted-foreground border-t mt-16">
-        <p>Made with care for the Dixons 💚</p>
+        <p>Made with care for folks who love Jess 💚</p>
       </footer>
     </div>
   );

@@ -1,10 +1,10 @@
 # Jess's Food Checker
 
 ## Overview
-A simple, senior-friendly web application designed for the Dixon family to quickly check if foods are safe for Jess to eat. The app uses AI to analyze food items against Jess's dietary restrictions and provides clear YES/NO answers with educational insights.
+A simple, senior-friendly web application designed for folks who love Jess to quickly check if foods are safe for Jess to eat. The app uses AI to analyze food items against Jess's dietary restrictions and provides clear YES/NO answers with educational insights.
 
 ## Purpose
-Help the Dixon family (primarily 70-year-old parents) easily determine if grocery store or restaurant foods are suitable for Jess's dietary needs while gradually teaching them to recognize safe vs. unsafe foods.
+Help folks who love Jess (primarily 70-year-old parents) easily determine if grocery store or restaurant foods are suitable for Jess's dietary needs while gradually teaching them to recognize safe vs. unsafe foods.
 
 ## Jess's Dietary Restrictions & Allergies
 
