@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Search, CheckCircle2, XCircle, Lightbulb, Clock, Loader2, AlertCircle, Star, Trash2 } from "lucide-react";
+import { Search, CheckCircle2, XCircle, Lightbulb, Clock, Loader2, AlertCircle, Star, Trash2, Milk, Wheat, Candy, Fish, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -194,64 +194,104 @@ export default function Home() {
         )}
 
         {!currentResult && !checkFoodMutation.isPending && (
-          <div className="text-center mb-12 py-16">
-            <Search className="w-20 h-20 mx-auto mb-6 text-muted-foreground/50" />
-            <p className="text-2xl text-muted-foreground">
-              Enter a food name above to check if it's safe for Jess
-            </p>
-            <div className="mt-8 text-lg text-muted-foreground space-y-2">
-              <p>Jess's dietary needs:</p>
-              <div className="flex flex-wrap justify-center gap-2 mt-4">
-                <Badge variant="outline" className="text-base px-4 py-2">No Dairy</Badge>
-                <Badge variant="outline" className="text-base px-4 py-2">No Gluten</Badge>
-                <Badge variant="outline" className="text-base px-4 py-2">Low Sugar</Badge>
-                <Badge variant="outline" className="text-base px-4 py-2">Pescatarian</Badge>
-                <Badge variant="outline" className="text-base px-4 py-2">No Walnuts</Badge>
-                <Badge variant="outline" className="text-base px-4 py-2">No Mangos</Badge>
-                <Badge variant="outline" className="text-base px-4 py-2">No Pineapple</Badge>
-              </div>
-            </div>
+          <div className="text-center mb-12 py-12">
+            <Card className="rounded-2xl overflow-visible">
+              <CardContent className="p-8">
+                <Search className="w-20 h-20 mx-auto mb-6 text-muted-foreground/50" />
+                <p className="text-2xl font-semibold text-foreground mb-8">
+                  Enter a food name above to check if it's safe for Jess
+                </p>
+                
+                <div className="border-t pt-8">
+                  <h3 className="text-xl font-bold text-foreground mb-6">Jess's Dietary Restrictions</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-accent/20">
+                      <Milk className="w-6 h-6 text-destructive flex-shrink-0 mt-1" />
+                      <div>
+                        <p className="font-semibold text-base text-foreground">No Dairy</p>
+                        <p className="text-sm text-muted-foreground">Milk, cheese, yogurt, butter</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-accent/20">
+                      <Wheat className="w-6 h-6 text-destructive flex-shrink-0 mt-1" />
+                      <div>
+                        <p className="font-semibold text-base text-foreground">No Gluten</p>
+                        <p className="text-sm text-muted-foreground">Wheat, barley, rye, malt</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-accent/20">
+                      <Candy className="w-6 h-6 text-destructive flex-shrink-0 mt-1" />
+                      <div>
+                        <p className="font-semibold text-base text-foreground">Low Sugar</p>
+                        <p className="text-sm text-muted-foreground">No candy, desserts, HFCS</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-accent/20">
+                      <Fish className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                      <div>
+                        <p className="font-semibold text-base text-foreground">Pescatarian</p>
+                        <p className="text-sm text-muted-foreground">Fish OK, no meat/gelatin</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-destructive/10 md:col-span-2">
+                      <AlertTriangle className="w-6 h-6 text-destructive flex-shrink-0 mt-1" />
+                      <div>
+                        <p className="font-semibold text-base text-foreground">Allergies</p>
+                        <p className="text-sm text-muted-foreground">Walnuts, Mangos, Pineapple</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
 
         {history && history.length > 0 && (
-          <div>
-            <div className="flex items-center gap-3 mb-6">
-              <Clock className="w-8 h-8 text-muted-foreground" />
-              <h2 className="text-2xl md:text-3xl font-semibold text-foreground">Recent Checks</h2>
-            </div>
-            <div className="space-y-4 max-h-96 overflow-y-auto" data-testid="list-recent-searches">
-              {history.slice(0, 7).map((check) => (
-                <Card
-                  key={check.id}
-                  className="cursor-pointer hover-elevate active-elevate-2 transition-all overflow-visible"
-                  onClick={() => handleHistoryClick(check.foodName)}
-                  data-testid={`card-history-${check.id}`}
-                >
-                  <CardHeader className="p-6">
+          <Card className="rounded-2xl overflow-visible">
+            <CardHeader className="p-6">
+              <div className="flex items-center gap-3">
+                <Clock className="w-8 h-8 text-primary" />
+                <CardTitle className="text-2xl md:text-3xl font-bold text-foreground">Recent Checks</CardTitle>
+              </div>
+              <p className="text-muted-foreground mt-2">Click any item to check it again</p>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="space-y-3 max-h-[500px] overflow-y-auto px-6 pb-6 pr-4" data-testid="list-recent-searches">
+                {history.map((check) => (
+                  <div
+                    key={check.id}
+                    className="cursor-pointer hover-elevate active-elevate-2 transition-all p-5 rounded-xl border border-border bg-card"
+                    onClick={() => handleHistoryClick(check.foodName)}
+                    data-testid={`card-history-${check.id}`}
+                  >
                     <div className="flex items-center justify-between gap-4 flex-wrap">
-                      <CardTitle className="text-lg md:text-xl font-normal text-foreground flex-1">
+                      <p className="text-lg md:text-xl text-foreground flex-1 font-medium">
                         {check.foodName}
-                      </CardTitle>
+                      </p>
                       <div className="flex items-center gap-3">
                         {check.isSafe ? (
-                          <Badge className="text-base px-4 py-1 bg-primary text-primary-foreground">
-                            <CheckCircle2 className="w-4 h-4 mr-1" />
+                          <Badge className="text-base px-4 py-2 bg-primary text-primary-foreground">
+                            <CheckCircle2 className="w-5 h-5 mr-2" />
                             Safe
                           </Badge>
                         ) : (
-                          <Badge variant="destructive" className="text-base px-4 py-1">
-                            <XCircle className="w-4 h-4 mr-1" />
+                          <Badge variant="destructive" className="text-base px-4 py-2">
+                            <XCircle className="w-5 h-5 mr-2" />
                             Avoid
                           </Badge>
                         )}
                       </div>
                     </div>
-                  </CardHeader>
-                </Card>
-              ))}
-            </div>
-          </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
         )}
       </div>
 

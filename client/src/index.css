@@ -76,7 +76,7 @@
   --chart-4: 48 96% 53%;
   --chart-5: 25 95% 53%;
 
-  --font-sans: Inter, Roboto, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Lato', system-ui, -apple-system, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
