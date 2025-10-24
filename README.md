@@ -6,13 +6,18 @@ A simple, senior-friendly food checker app designed for the Dixon family to quic
 
 This web application uses AI to analyze food items against Jess's dietary restrictions and provides clear YES/NO answers with educational insights. It's specifically designed for older users (70+) with large text, high contrast, and simple navigation.
 
-## Jess's Dietary Restrictions
+## Jess's Dietary Restrictions & Allergies
 
-- **No Dairy**: Lactose intolerant or vegan diet
-- **No Gluten**: Celiac disease or gluten sensitivity  
-- **Low Sugar**: Avoids high-sugar foods and desserts
-- **Pescatarian**: No meat except fish/seafood (includes no gelatin from beef/pork)
-- **Allergies**: Walnuts, Mangos, Pineapple
+### ⚠️ SEVERE ALLERGIES (LIFE-THREATENING):
+- **DAIRY ALLERGY (MOST DANGEROUS)**: Severe, life-threatening allergy to ALL dairy products (milk, cheese, yogurt, butter, cream, whey, casein)
+- **Walnuts**: Severe allergic reaction
+- **Mangos**: Severe allergic reaction  
+- **Pineapple**: Severe allergic reaction
+
+### Dietary Restrictions:
+- **No Gluten**: Celiac disease or gluten sensitivity (wheat, barley, rye, malt)
+- **Low Sugar**: Must avoid high-sugar foods, candy, desserts, HFCS
+- **Pescatarian**: No meat except fish/seafood (includes NO gelatin from beef/pork)
 
 ## Features
 

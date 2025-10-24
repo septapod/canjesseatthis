@@ -205,11 +205,22 @@ export default function Home() {
                 <div className="border-t pt-8">
                   <h3 className="text-xl font-bold text-foreground mb-6">Jess's Dietary Restrictions</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left max-w-2xl mx-auto">
-                    <div className="flex items-start gap-3 p-4 rounded-lg bg-accent/20">
-                      <Milk className="w-6 h-6 text-destructive flex-shrink-0 mt-1" />
+                    <div className="flex items-start gap-3 p-5 rounded-lg bg-destructive/20 border-2 border-destructive/50 md:col-span-2">
+                      <AlertTriangle className="w-7 h-7 text-destructive flex-shrink-0 mt-1" />
                       <div>
-                        <p className="font-semibold text-base text-foreground">No Dairy</p>
-                        <p className="text-sm text-muted-foreground">Milk, cheese, yogurt, butter</p>
+                        <p className="font-bold text-base text-destructive flex items-center gap-2">
+                          SEVERE DAIRY ALLERGY 
+                          <span className="text-xs bg-destructive text-destructive-foreground px-2 py-0.5 rounded">MOST DANGEROUS</span>
+                        </p>
+                        <p className="text-sm text-foreground mt-1">Milk, cheese, yogurt, butter, cream, whey - ANY dairy is life-threatening</p>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-start gap-3 p-4 rounded-lg bg-destructive/10">
+                      <AlertTriangle className="w-6 h-6 text-destructive flex-shrink-0 mt-1" />
+                      <div>
+                        <p className="font-semibold text-base text-foreground">Other Severe Allergies</p>
+                        <p className="text-sm text-muted-foreground">Walnuts, Mangos, Pineapple</p>
                       </div>
                     </div>
                     
@@ -234,14 +245,6 @@ export default function Home() {
                       <div>
                         <p className="font-semibold text-base text-foreground">Pescatarian</p>
                         <p className="text-sm text-muted-foreground">Fish OK, no meat/gelatin</p>
-                      </div>
-                    </div>
-                    
-                    <div className="flex items-start gap-3 p-4 rounded-lg bg-destructive/10 md:col-span-2">
-                      <AlertTriangle className="w-6 h-6 text-destructive flex-shrink-0 mt-1" />
-                      <div>
-                        <p className="font-semibold text-base text-foreground">Allergies</p>
-                        <p className="text-sm text-muted-foreground">Walnuts, Mangos, Pineapple</p>
                       </div>
                     </div>
                   </div>

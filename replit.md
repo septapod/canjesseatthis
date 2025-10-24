@@ -6,12 +6,18 @@ A simple, senior-friendly web application designed for the Dixon family to quick
 ## Purpose
 Help the Dixon family (primarily 70-year-old parents) easily determine if grocery store or restaurant foods are suitable for Jess's dietary needs while gradually teaching them to recognize safe vs. unsafe foods.
 
-## Jess's Dietary Restrictions
-- **No Dairy**: Lactose intolerant or vegan diet
-- **No Gluten**: Celiac disease or gluten sensitivity
-- **Low Sugar**: For health/dietary reasons
-- **Pescatarian**: No meat except fish/seafood
-- **Allergies**: Walnuts, Mangos, Pineapple
+## Jess's Dietary Restrictions & Allergies
+
+### ⚠️ SEVERE ALLERGIES (LIFE-THREATENING):
+- **DAIRY ALLERGY (MOST DANGEROUS)**: Severe, life-threatening allergy to ALL dairy products (milk, cheese, yogurt, butter, cream, whey, casein)
+- **Walnuts**: Severe allergic reaction
+- **Mangos**: Severe allergic reaction  
+- **Pineapple**: Severe allergic reaction
+
+### Dietary Restrictions:
+- **No Gluten**: Celiac disease or gluten sensitivity (wheat, barley, rye, malt)
+- **Low Sugar**: Must avoid high-sugar foods, candy, desserts, HFCS
+- **Pescatarian**: No meat except fish/seafood (includes NO gelatin from beef/pork)
 
 ## Recent Changes
 - **2025-10-24**: Initial project setup with schema and frontend components
