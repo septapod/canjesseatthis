@@ -60,6 +60,12 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-6 py-8 md:py-12">
         <header className="text-center mb-12">
+          <img 
+            src="/jess-avatar.png" 
+            alt="Jess ready to eat" 
+            className="w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 rounded-full shadow-lg"
+            data-testid="img-logo-jess"
+          />
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
             Can Jess Eat This?
           </h1>
