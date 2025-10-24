@@ -64,7 +64,7 @@ export default function Home() {
             Can Jess Eat This?
           </h1>
           <p className="text-xl md:text-2xl text-muted-foreground">
-            A simple food checker for the Dixon family
+            A simple food checker for folks who love Jess.
           </p>
         </header>
 
