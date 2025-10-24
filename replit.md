@@ -1,0 +1,77 @@
+# Jess's Food Checker
+
+## Overview
+A simple, senior-friendly web application designed for the Dixon family to quickly check if foods are safe for Jess to eat. The app uses AI to analyze food items against Jess's dietary restrictions and provides clear YES/NO answers with educational insights.
+
+## Purpose
+Help the Dixon family (primarily 70-year-old parents) easily determine if grocery store or restaurant foods are suitable for Jess's dietary needs while gradually teaching them to recognize safe vs. unsafe foods.
+
+## Jess's Dietary Restrictions
+- **No Dairy**: Lactose intolerant or vegan diet
+- **No Gluten**: Celiac disease or gluten sensitivity
+- **Low Sugar**: For health/dietary reasons
+- **Pescatarian**: No meat except fish/seafood
+- **Allergies**: Walnuts, Mangos, Pineapple
+
+## Recent Changes
+- **2025-10-24**: Initial project setup with schema and frontend components
+- Added Anthropic API integration for AI-powered food analysis
+- Created simple, accessible UI optimized for senior users
+- Implemented search history tracking
+
+## Project Architecture
+
+### Tech Stack
+- **Frontend**: React, TypeScript, Tailwind CSS, Shadcn UI
+- **Backend**: Express.js, Node.js
+- **AI**: Anthropic Claude (Haiku model for cost-effective analysis)
+- **Storage**: In-memory storage (MemStorage) for rapid prototyping
+- **Routing**: Wouter for client-side routing
+- **State Management**: TanStack Query for server state
+
+### Key Features
+1. **Large Search Input**: Extra-large text input optimized for older users
+2. **AI-Powered Analysis**: Uses Claude to check foods against all dietary restrictions
+3. **Clear Visual Feedback**: Large YES/NO indicators with color coding (green/red)
+4. **Educational Tips**: Provides learning insights to build intuition
+5. **Search History**: Shows recent checks for quick reference
+6. **Accessibility**: High contrast, large fonts, simple navigation
+
+### File Structure
+```
+├── client/
+│   ├── src/
+│   │   ├── pages/
+│   │   │   ├── home.tsx          # Main food checker interface
+│   │   │   └── not-found.tsx     # 404 page
+│   │   ├── components/ui/        # Shadcn UI components
+│   │   ├── lib/
+│   │   │   └── queryClient.ts    # TanStack Query setup
+│   │   ├── App.tsx               # Root app component
+│   │   └── index.css             # Global styles
+│   └── index.html                # HTML entry point
+├── server/
+│   ├── routes.ts                 # API route definitions
+│   ├── storage.ts                # In-memory storage interface
+│   └── anthropic.ts              # AI integration
+├── shared/
+│   └── schema.ts                 # Shared types and schemas
+└── replit.md                     # This file
+```
+
+### API Endpoints
+- `POST /api/check-food`: Analyzes a food item against Jess's dietary restrictions
+- `GET /api/food-checks`: Retrieves recent food check history
+
+## Design Philosophy
+- **Simplicity First**: Minimal clicks, clear actions, no confusion
+- **Large & Readable**: Text sizes 2-3x larger than typical web apps
+- **High Contrast**: Excellent visibility for older users
+- **Immediate Feedback**: Fast responses with clear loading states
+- **Educational**: Each check teaches patterns to build intuition
+
+## User Preferences
+- Target audience: 70+ year old users with limited tech experience
+- Primary use case: Quick grocery store/restaurant decision making
+- Secondary goal: Gradual education on dietary restrictions
+- Must be usable on both mobile phones and tablets/desktops
