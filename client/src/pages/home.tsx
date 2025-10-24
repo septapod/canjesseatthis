@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Search, CheckCircle2, XCircle, Lightbulb, Clock, Loader2, AlertCircle } from "lucide-react";
+import { Search, CheckCircle2, XCircle, Lightbulb, Clock, Loader2, AlertCircle, Star, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
-import type { FoodCheck, CheckFoodResponse } from "@shared/schema";
+import type { FoodCheck, CheckFoodResponse, Favorite } from "@shared/schema";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");

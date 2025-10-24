@@ -15,26 +15,29 @@ Help the Dixon family (primarily 70-year-old parents) easily determine if grocer
 
 ## Recent Changes
 - **2025-10-24**: Initial project setup with schema and frontend components
-- Added Anthropic API integration for AI-powered food analysis
+- Added Anthropic API integration for AI-powered food analysis (Claude 3.5 Haiku)
 - Created simple, accessible UI optimized for senior users
-- Implemented search history tracking
+- **Database Migration**: Migrated from in-memory storage to PostgreSQL with Drizzle ORM for persistent data
+- **AI Prompt Enhancement**: Strengthened prompt to correctly identify gelatin (from beef/pork) as non-pescatarian and high-sugar foods as unsafe
+- **Bug Fix**: Gummy bears now correctly identified as UNSAFE (gelatin + high sugar)
+- Simplified feature set based on user feedback - focused on core functionality
 
 ## Project Architecture
 
 ### Tech Stack
 - **Frontend**: React, TypeScript, Tailwind CSS, Shadcn UI
 - **Backend**: Express.js, Node.js
-- **AI**: Anthropic Claude (Haiku model for cost-effective analysis)
-- **Storage**: In-memory storage (MemStorage) for rapid prototyping
+- **AI**: Anthropic Claude (3.5 Haiku model for cost-effective analysis)
+- **Database**: PostgreSQL with Drizzle ORM for persistent storage
 - **Routing**: Wouter for client-side routing
 - **State Management**: TanStack Query for server state
 
 ### Key Features
 1. **Large Search Input**: Extra-large text input optimized for older users
-2. **AI-Powered Analysis**: Uses Claude to check foods against all dietary restrictions
+2. **AI-Powered Analysis**: Uses Claude to check foods against all dietary restrictions, correctly identifies gelatin and high-sugar foods
 3. **Clear Visual Feedback**: Large YES/NO indicators with color coding (green/red)
 4. **Educational Tips**: Provides learning insights to build intuition
-5. **Search History**: Shows recent checks for quick reference
+5. **Search History**: Shows recent checks for quick reference with persistent database storage
 6. **Accessibility**: High contrast, large fonts, simple navigation
 
 ### File Structure
@@ -60,8 +63,8 @@ Help the Dixon family (primarily 70-year-old parents) easily determine if grocer
 ```
 
 ### API Endpoints
-- `POST /api/check-food`: Analyzes a food item against Jess's dietary restrictions
-- `GET /api/food-checks`: Retrieves recent food check history
+- `POST /api/check-food`: Analyzes a food item against Jess's dietary restrictions using Claude AI
+- `GET /api/food-checks`: Retrieves recent food check history from database
 
 ## Design Philosophy
 - **Simplicity First**: Minimal clicks, clear actions, no confusion
