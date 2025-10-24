@@ -19,6 +19,7 @@ export class MemStorage implements IStorage {
       ...insertCheck,
       id,
       checkedAt: new Date(),
+      educationalTips: insertCheck.educationalTips || null,
     };
     this.foodChecks.set(id, foodCheck);
     return foodCheck;

@@ -23,11 +23,9 @@ export default function Home() {
     mutationFn: async (foodName: string) => {
       const response = await apiRequest("POST", "/api/check-food", { foodName });
       const data = await response.json() as CheckFoodResponse;
-      console.log("API Response data:", data);
       return data;
     },
     onSuccess: (data) => {
-      console.log("Success data:", data);
       setCurrentResult(data);
       setHasError(false);
       queryClient.invalidateQueries({ queryKey: ["/api/food-checks"] });
