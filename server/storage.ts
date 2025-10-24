@@ -1,37 +1,32 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type FoodCheck, type InsertFoodCheck } from "@shared/schema";
 import { randomUUID } from "crypto";
 
-// modify the interface with any CRUD methods
-// you might need
-
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  createFoodCheck(check: InsertFoodCheck): Promise<FoodCheck>;
+  getFoodChecks(): Promise<FoodCheck[]>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private foodChecks: Map<string, FoodCheck>;
 
   constructor() {
-    this.users = new Map();
+    this.foodChecks = new Map();
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async createFoodCheck(insertCheck: InsertFoodCheck): Promise<FoodCheck> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const foodCheck: FoodCheck = {
+      ...insertCheck,
+      id,
+      checkedAt: new Date(),
+    };
+    this.foodChecks.set(id, foodCheck);
+    return foodCheck;
+  }
+
+  async getFoodChecks(): Promise<FoodCheck[]> {
+    return Array.from(this.foodChecks.values())
+      .sort((a, b) => b.checkedAt.getTime() - a.checkedAt.getTime());
   }
 }
 
