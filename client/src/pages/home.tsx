@@ -1,16 +1,19 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { Search, CheckCircle2, XCircle, Lightbulb, Clock, Loader2 } from "lucide-react";
+import { Search, CheckCircle2, XCircle, Lightbulb, Clock, Loader2, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { FoodCheck, CheckFoodResponse } from "@shared/schema";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentResult, setCurrentResult] = useState<CheckFoodResponse | null>(null);
+  const [hasError, setHasError] = useState(false);
+  const { toast } = useToast();
 
   const { data: history = [], isLoading: historyLoading } = useQuery<FoodCheck[]>({
     queryKey: ["/api/food-checks"],
@@ -18,24 +21,40 @@ export default function Home() {
 
   const checkFoodMutation = useMutation({
     mutationFn: async (foodName: string) => {
-      const response = await apiRequest<CheckFoodResponse>("POST", "/api/check-food", { foodName });
-      return response;
+      const response = await apiRequest("POST", "/api/check-food", { foodName });
+      const data = await response.json() as CheckFoodResponse;
+      console.log("API Response data:", data);
+      return data;
     },
     onSuccess: (data) => {
+      console.log("Success data:", data);
       setCurrentResult(data);
+      setHasError(false);
       queryClient.invalidateQueries({ queryKey: ["/api/food-checks"] });
+    },
+    onError: (error) => {
+      console.error("Error checking food:", error);
+      setHasError(true);
+      setCurrentResult(null);
+      toast({
+        title: "Unable to check food",
+        description: "We couldn't analyze this food right now. Please check your internet connection and try again.",
+        variant: "destructive",
+      });
     },
   });
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
+      setHasError(false);
       checkFoodMutation.mutate(searchQuery.trim());
     }
   };
 
   const handleHistoryClick = (foodName: string) => {
     setSearchQuery(foodName);
+    setHasError(false);
     checkFoodMutation.mutate(foodName);
   };
 
@@ -93,7 +112,38 @@ export default function Home() {
           </div>
         )}
 
-        {currentResult && !checkFoodMutation.isPending && (
+        {hasError && !checkFoodMutation.isPending && (
+          <div className="mb-12 animate-in fade-in duration-500">
+            <Card className="rounded-2xl border-2 border-destructive/50 overflow-visible">
+              <CardContent className="p-8">
+                <div className="text-center">
+                  <AlertCircle className="w-24 h-24 mx-auto mb-4 text-muted-foreground" />
+                  <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+                    Unable to Check
+                  </h2>
+                  <p className="text-xl md:text-2xl leading-relaxed text-muted-foreground mb-6">
+                    We couldn't analyze this food right now. This might be due to an internet connection issue.
+                  </p>
+                  <Button
+                    onClick={() => {
+                      if (searchQuery.trim()) {
+                        setHasError(false);
+                        checkFoodMutation.mutate(searchQuery.trim());
+                      }
+                    }}
+                    size="lg"
+                    className="text-xl h-16 px-8"
+                    data-testid="button-retry"
+                  >
+                    Try Again
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {currentResult && !checkFoodMutation.isPending && !hasError && (
           <div className="mb-12 animate-in fade-in duration-500">
             <Card className="rounded-2xl border-2 overflow-visible">
               <CardContent className="p-8">

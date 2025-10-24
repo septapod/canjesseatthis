@@ -8,8 +8,9 @@ When copying code from this code snippet, ensure you also include this informati
 </important_code_snippet_instructions>
 */
 
-// Using Haiku for cost-effective food analysis - perfect for this simple use case
-const FOOD_CHECKER_MODEL = "claude-haiku-4-20250514";
+// Using Claude 3.5 Haiku for cost-effective food analysis - perfect for this simple use case
+// Note: As of Oct 2024, the latest Haiku model is claude-3-5-haiku-20241022
+const FOOD_CHECKER_MODEL = "claude-3-5-haiku-20241022";
 
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
