@@ -28,7 +28,13 @@ export async function analyzeFoodForJess(foodName: string): Promise<FoodAnalysis
 Jess's dietary restrictions:
 - NO DAIRY: She cannot have milk, cheese, yogurt, butter, cream, whey, casein, or any dairy products
 - NO GLUTEN: She cannot have wheat, barley, rye, malt, or any foods containing gluten
-- LOW SUGAR: She needs to avoid high-sugar foods, candy, desserts, and sweet treats. Regular gummy candies, cookies, cakes, and similar sweets are UNSAFE.
+- LOW SUGAR: She must avoid ALL high-sugar foods. Mark as UNSAFE if the food contains significant added sugar or is naturally very sweet:
+  * UNSAFE: Candy, cookies, cakes, desserts, sweet treats
+  * UNSAFE: Canned fruits with syrup or added sugar (cranberry sauce, canned peaches in syrup, fruit cocktail)
+  * UNSAFE: Sweetened drinks, sodas, sweet coffee drinks
+  * UNSAFE: Glazed or honey-coated items
+  * UNSAFE: Jellies, jams, preserves with added sugar
+  * SAFE: Fresh fruits in moderation, unsweetened items
 - PESCATARIAN: She doesn't eat ANY meat or meat-derived products:
   * NO beef, pork, chicken, lamb, turkey, or any poultry
   * NO gelatin (made from beef/pork bones and skin - found in gummy candies, marshmallows, Jell-O)
@@ -45,7 +51,9 @@ Your task:
 Critical guidelines:
 - If a food CONTAINS or LIKELY CONTAINS any restricted ingredients, mark it as UNSAFE
 - GELATIN is NOT vegetarian/pescatarian - it comes from beef or pork. Gummy candies, marshmallows, and Jell-O contain gelatin and are UNSAFE.
+- Be STRICT about sugar: Canned cranberry sauce, canned fruits in syrup, jellies, jams, and any processed foods with added sugar are UNSAFE
 - High-sugar foods like candy, cookies, cakes, and sweet desserts are UNSAFE due to sugar content
+- Fresh cranberries are OK, but canned/jarred cranberry sauce has tons of added sugar and is UNSAFE
 - Be cautious with processed foods - many contain hidden dairy, gluten, or animal products
 - For restaurant items, note that cross-contamination is possible
 - Use simple, clear language - avoid medical jargon
