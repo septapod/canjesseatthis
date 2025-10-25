@@ -5,6 +5,7 @@ import { eq, desc } from "drizzle-orm";
 export interface IStorage {
   createFoodCheck(check: InsertFoodCheck): Promise<FoodCheck>;
   getFoodChecks(): Promise<FoodCheck[]>;
+  deleteFoodCheck(id: string): Promise<void>;
   createFavorite(favorite: InsertFavorite): Promise<Favorite>;
   getFavorites(): Promise<Favorite[]>;
   deleteFavorite(id: string): Promise<void>;
@@ -25,6 +26,10 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(foodChecks)
       .orderBy(desc(foodChecks.checkedAt));
+  }
+
+  async deleteFoodCheck(id: string): Promise<void> {
+    await db.delete(foodChecks).where(eq(foodChecks.id, id));
   }
 
   async createFavorite(insertFavorite: InsertFavorite): Promise<Favorite> {

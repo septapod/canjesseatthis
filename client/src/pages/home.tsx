@@ -56,6 +56,15 @@ export default function Home() {
     checkFoodMutation.mutate(foodName);
   };
 
+  const deleteFoodCheckMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await apiRequest("DELETE", `/api/food-checks/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/food-checks"] });
+    },
+  });
+
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-6 py-8 md:py-12">
@@ -271,7 +280,7 @@ export default function Home() {
                 {history.map((check) => (
                   <div
                     key={check.id}
-                    className="cursor-pointer hover-elevate active-elevate-2 transition-all p-5 rounded-xl border border-border bg-card"
+                    className="group cursor-pointer hover-elevate active-elevate-2 transition-all p-5 rounded-xl border border-border bg-card relative"
                     onClick={() => handleHistoryClick(check.foodName)}
                     data-testid={`card-history-${check.id}`}
                   >
@@ -291,6 +300,17 @@ export default function Home() {
                             Avoid
                           </Badge>
                         )}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            deleteFoodCheckMutation.mutate(check.id);
+                          }}
+                          className="opacity-0 group-hover:opacity-40 hover:!opacity-100 transition-opacity ml-2"
+                          data-testid={`button-delete-${check.id}`}
+                          aria-label="Delete"
+                        >
+                          <Trash2 className="w-4 h-4 text-muted-foreground" />
+                        </button>
                       </div>
                     </div>
                   </div>

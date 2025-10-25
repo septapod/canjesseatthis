@@ -47,6 +47,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.delete("/api/food-checks/:id", async (req, res) => {
+    try {
+      await storage.deleteFoodCheck(req.params.id);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting food check:", error);
+      res.status(500).json({ 
+        error: "Failed to delete food check." 
+      });
+    }
+  });
+
   app.post("/api/favorites", async (req, res) => {
     try {
       const validation = insertFavoriteSchema.safeParse(req.body);
