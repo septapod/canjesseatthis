@@ -17,6 +17,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import jessChefImage from "@assets/jesschef_1761372271905.png";
 
 export default function RecipesPage() {
   const [criteria, setCriteria] = useState("");
@@ -171,7 +172,7 @@ export default function RecipesPage() {
         {/* Header */}
         <div className="flex items-center gap-4">
           <img 
-            src="/attached_assets/jesschef_1761372271905.png" 
+            src={jessChefImage}
             alt="Jess as a chef" 
             className="w-20 h-20 rounded-full"
           />
