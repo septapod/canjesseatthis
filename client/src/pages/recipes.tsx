@@ -170,21 +170,20 @@ export default function RecipesPage() {
     <div className="min-h-screen bg-background p-4 md:p-8">
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Header */}
-        <div className="flex items-center gap-4">
+        <header className="text-center mb-12">
           <img 
             src={jessChefImage}
             alt="Jess as a chef" 
-            className="w-20 h-20 rounded-full"
+            className="w-32 h-32 md:w-40 md:h-40 mx-auto mb-6 rounded-full shadow-lg"
+            data-testid="img-logo-jess-chef"
           />
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground">
-              Recipe Maker
-            </h1>
-            <p className="text-lg text-muted-foreground mt-1">
-              Find delicious recipes that are safe for Jess
-            </p>
-          </div>
-        </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+            Recipe Maker
+          </h1>
+          <p className="text-xl md:text-2xl text-muted-foreground">
+            Find delicious recipes that are safe for Jess
+          </p>
+        </header>
 
         {/* Search Form */}
         {!showResults && !showDetails && (
