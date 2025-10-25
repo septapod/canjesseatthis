@@ -17,14 +17,14 @@ This web application uses AI to analyze food items against Jess's dietary restri
 ### Dietary Restrictions:
 - **No Gluten**: Celiac disease or gluten sensitivity (wheat, barley, rye, malt)
 - **Low Sugar**: Must avoid high-sugar foods, candy, desserts, HFCS
-- **Pescatarian**: No meat except fish/seafood (includes NO gelatin from beef/pork)
+- **Ovo-Pescatarian**: No meat except fish/seafood, YES to eggs (includes NO gelatin from beef/pork)
 
 ## Features
 
 ✅ **Large Search Input** - Extra-large text input optimized for older users  
 ✅ **AI-Powered Analysis** - Uses Claude 3.5 Haiku to check foods against all dietary restrictions  
 ✅ **Clear Visual Feedback** - Large YES/NO indicators with color coding (green/red)  
-✅ **Educational Tips** - Provides learning insights to build intuition  
+✅ **Tips and Alternatives** - Provides educational insights and suggests safe alternatives to turn "no" into "yes"  
 ✅ **Search History** - Shows recent checks with persistent database storage  
 ✅ **Accessibility** - High contrast, large fonts, simple navigation  
 
