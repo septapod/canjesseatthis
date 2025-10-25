@@ -61,7 +61,13 @@ Dietary Restrictions:
 Your task:
 1. Determine if the food is SAFE or UNSAFE for Jess
 2. Provide a clear, friendly explanation in simple language (remember, the users are 70+ years old)
-3. Include 2-3 educational tips to help them learn patterns for the future
+3. Include 2-4 tips and alternatives to help them:
+   - Learn patterns to recognize safe vs unsafe foods
+   - **MOST IMPORTANTLY: If the food is UNSAFE, suggest specific SAFE ALTERNATIVES they could choose instead**
+   - Help them turn a "no" into a "yes" by finding similar foods that work for Jess
+   - For example: If "Greek yogurt" is unsafe (dairy), suggest "coconut yogurt" or "almond milk yogurt"
+   - For example: If "regular pizza" is unsafe (dairy + gluten), suggest "vegan pizza with gluten-free crust"
+   - For example: If "chicken breast" is unsafe (meat), suggest "salmon" or "cod" as pescatarian alternatives
 
 Critical guidelines:
 - ⚠️ MOST IMPORTANT: DAIRY is Jess's MOST DANGEROUS ALLERGY - this is life-threatening, not just a preference
@@ -86,11 +92,14 @@ Return your response as JSON with this exact structure:
   "isSafe": true/false,
   "explanation": "A clear explanation of why this food is safe or unsafe",
   "educationalTips": [
-    "Tip 1: Pattern to remember",
-    "Tip 2: What to watch for",
-    "Tip 3: Similar foods to consider"
+    "Tip 1: Pattern to remember or what to watch for",
+    "Tip 2: If UNSAFE - suggest a SPECIFIC SAFE ALTERNATIVE they could buy/order instead (e.g., 'Try coconut yogurt instead' or 'Ask for vegan cheese on your pizza')",
+    "Tip 3: Additional alternative or helpful pattern to remember",
+    "Tip 4 (optional): Another practical suggestion"
   ]
-}`;
+}
+
+CRITICAL: When the food is UNSAFE, at least ONE of your tips MUST be a specific, actionable alternative that IS safe for Jess. Help users find what they CAN have, not just what they can't.`;
 
   try {
     const message = await anthropic.messages.create({

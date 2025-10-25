@@ -234,7 +234,7 @@ export default function Home() {
                   <div className="bg-accent/30 rounded-xl p-6">
                     <div className="flex items-start gap-3 mb-4">
                       <Lightbulb className="w-8 h-8 text-accent-foreground flex-shrink-0 mt-1" />
-                      <h3 className="text-xl font-semibold text-accent-foreground">Learn for Next Time</h3>
+                      <h3 className="text-xl font-semibold text-accent-foreground">Tips and Alternatives</h3>
                     </div>
                     <ul className="space-y-3" data-testid="list-educational-tips">
                       {currentResult.educationalTips.map((tip, index) => (
