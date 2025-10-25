@@ -1,12 +1,22 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader2, ChefHat, Search, ArrowLeft, ShoppingCart, CheckCircle2, AlertCircle } from "lucide-react";
+import { Loader2, ChefHat, Search, ArrowLeft, ShoppingCart, CheckCircle2, AlertCircle, Trash2 } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { Recipe, GenerateRecipesResponse, RecipeDetails, RecipeOption } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export default function RecipesPage() {
   const [criteria, setCriteria] = useState("");
@@ -14,11 +24,64 @@ export default function RecipesPage() {
   const [recipeOptions, setRecipeOptions] = useState<RecipeOption[]>([]);
   const [unsafeWarning, setUnsafeWarning] = useState<string | null>(null);
   const [recipeDetails, setRecipeDetails] = useState<RecipeDetails | null>(null);
+  const [showDeleteFor, setShowDeleteFor] = useState<string | null>(null);
+  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const hoverTimerRef = useRef<NodeJS.Timeout | null>(null);
   const { toast } = useToast();
 
   const { data: recipeHistory = [] } = useQuery<Recipe[]>({
     queryKey: ["/api/recipes"],
   });
+
+  const deleteRecipeMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await apiRequest("DELETE", `/api/recipes/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/recipes"] });
+      setShowDeleteFor(null);
+      setDeleteConfirmId(null);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete recipe. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleMouseEnter = (id: string) => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+    }
+    
+    hoverTimerRef.current = setTimeout(() => {
+      setShowDeleteFor(id);
+    }, 3000);
+  };
+
+  const handleMouseLeave = () => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    setShowDeleteFor(null);
+  };
+
+  const confirmDelete = () => {
+    if (deleteConfirmId) {
+      deleteRecipeMutation.mutate(deleteConfirmId);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current) {
+        clearTimeout(hoverTimerRef.current);
+      }
+    };
+  }, []);
 
   const generateMutation = useMutation({
     mutationFn: async (criteria: string) => {
@@ -313,13 +376,29 @@ export default function RecipesPage() {
                 {recipeHistory.slice(0, 5).map((recipe) => (
                   <div
                     key={recipe.id}
-                    className="p-4 border rounded-lg hover-elevate"
+                    className="p-4 border rounded-lg hover-elevate flex items-start justify-between"
+                    onMouseEnter={() => handleMouseEnter(recipe.id)}
+                    onMouseLeave={handleMouseLeave}
                   >
-                    <h4 className="text-xl font-semibold">{recipe.recipeName}</h4>
-                    <p className="text-lg text-muted-foreground mt-1">{recipe.description}</p>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Search: {recipe.criteria}
-                    </p>
+                    <div className="flex-1">
+                      <h4 className="text-xl font-semibold">{recipe.recipeName}</h4>
+                      <p className="text-lg text-muted-foreground mt-1">{recipe.description}</p>
+                      <p className="text-sm text-muted-foreground mt-2">
+                        Search: {recipe.criteria}
+                      </p>
+                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setDeleteConfirmId(recipe.id);
+                      }}
+                      className={`opacity-0 hover:!opacity-100 transition-opacity ml-2 ${showDeleteFor === recipe.id ? 'opacity-40' : ''}`}
+                      data-testid={`button-delete-${recipe.id}`}
+                      aria-label="Delete"
+                      style={{ visibility: showDeleteFor === recipe.id ? 'visible' : 'hidden' }}
+                    >
+                      <Trash2 className="w-4 h-4 text-muted-foreground" />
+                    </button>
                   </div>
                 ))}
               </div>
@@ -327,6 +406,24 @@ export default function RecipesPage() {
           </Card>
         )}
       </div>
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={deleteConfirmId !== null} onOpenChange={(open) => !open && setDeleteConfirmId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this recipe?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently remove this recipe from your history. This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="button-cancel-delete">Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} data-testid="button-confirm-delete">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

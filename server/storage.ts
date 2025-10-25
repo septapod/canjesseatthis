@@ -12,6 +12,7 @@ export interface IStorage {
   getFavoriteByName(foodName: string): Promise<Favorite | undefined>;
   createRecipe(recipe: InsertRecipe): Promise<Recipe>;
   getRecipes(): Promise<Recipe[]>;
+  deleteRecipe(id: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -74,6 +75,10 @@ export class DatabaseStorage implements IStorage {
       .select()
       .from(recipes)
       .orderBy(desc(recipes.createdAt));
+  }
+
+  async deleteRecipe(id: string): Promise<void> {
+    await db.delete(recipes).where(eq(recipes.id, id));
   }
 }
 

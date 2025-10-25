@@ -26,6 +26,7 @@ Help folks who love Jess (primarily 70-year-old parents) easily determine if gro
   * Provides full recipes with ingredients, instructions, and categorized grocery lists
   * Stores recipe history in database for easy access
   * Navigation between Food Checker and Recipe Finder pages
+  * Delete functionality for both Food Checker history and Recipe history (3-second hover to reveal delete button)
 - **2025-10-24**: Changed "Learn for Next Time" to "Tips and Alternatives" with enhanced AI focus on suggesting safe alternatives
 - **2025-10-24**: Initial project setup with schema and frontend components
 - Added Anthropic API integration for AI-powered food analysis (Claude 3.5 Haiku)
@@ -52,6 +53,7 @@ Help folks who love Jess (primarily 70-year-old parents) easily determine if gro
 3. **Clear Visual Feedback**: Large YES/NO indicators with color coding (green/red)
 4. **Tips and Alternatives**: Provides learning insights and suggests safe alternatives to turn "no" into "yes"
 5. **Search History**: Shows recent checks for quick reference with persistent database storage
+6. **Delete History**: Hover over any food check for 3 seconds to reveal delete button
 
 #### Recipe Finder (NEW)
 1. **Flexible Search**: Describe any meal criteria ("breakfast food", "warm comfort meal", "using salmon")
@@ -59,6 +61,7 @@ Help folks who love Jess (primarily 70-year-old parents) easily determine if gro
 3. **Recipe Options**: Generates 3-4 delicious recipes that are safe for Jess AND tasty for everyone
 4. **Full Details**: Complete recipes with ingredients (measurements), step-by-step instructions, and categorized grocery lists
 5. **Recipe History**: Saves generated recipes for easy access later
+6. **Delete History**: Hover over any recipe in history for 3 seconds to reveal delete button
 
 #### General
 6. **Two-Page Navigation**: Easy toggle between Food Checker and Recipe Finder
@@ -100,6 +103,7 @@ Help folks who love Jess (primarily 70-year-old parents) easily determine if gro
 - `POST /api/generate-recipes`: Generates 3-4 recipe options based on criteria, detects unsafe ingredients
 - `POST /api/get-recipe-details`: Returns full recipe with ingredients, instructions, and grocery list
 - `GET /api/recipes`: Retrieves recipe history from database
+- `DELETE /api/recipes/:id`: Deletes a recipe from history
 
 ### Database Schema
 - `food_checks`: Stores food safety check results

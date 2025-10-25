@@ -176,6 +176,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  app.delete("/api/recipes/:id", async (req, res) => {
+    try {
+      await storage.deleteRecipe(req.params.id);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting recipe:", error);
+      res.status(500).json({ 
+        error: "Failed to delete recipe." 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
 
   return httpServer;
