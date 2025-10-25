@@ -21,6 +21,8 @@ import jessChefImage from "@assets/jesschef_1761372271905.png";
 
 export default function RecipesPage() {
   const [criteria, setCriteria] = useState("");
+  const [adjustment, setAdjustment] = useState("");
+  const [showAdjustment, setShowAdjustment] = useState(false);
   const [selectedOption, setSelectedOption] = useState<RecipeOption | null>(null);
   const [recipeOptions, setRecipeOptions] = useState<RecipeOption[]>([]);
   const [unsafeWarning, setUnsafeWarning] = useState<string | null>(null);
@@ -85,8 +87,8 @@ export default function RecipesPage() {
   }, []);
 
   const generateMutation = useMutation({
-    mutationFn: async (criteria: string) => {
-      const response = await apiRequest("POST", "/api/generate-recipes", { criteria });
+    mutationFn: async ({ criteria, adjustment }: { criteria: string; adjustment?: string }) => {
+      const response = await apiRequest("POST", "/api/generate-recipes", { criteria, adjustment });
       const data = await response.json() as GenerateRecipesResponse;
       return data;
     },
@@ -95,6 +97,7 @@ export default function RecipesPage() {
       setUnsafeWarning(data.unsafeIngredientWarning || null);
       setRecipeDetails(null);
       setSelectedOption(null);
+      setShowAdjustment(false);
     },
     onError: () => {
       toast({
@@ -131,7 +134,13 @@ export default function RecipesPage() {
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!criteria.trim()) return;
-    generateMutation.mutate(criteria);
+    generateMutation.mutate({ criteria });
+  };
+
+  const handleAdjust = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!adjustment.trim()) return;
+    generateMutation.mutate({ criteria, adjustment });
   };
 
   const handleSelectOption = (option: RecipeOption) => {
@@ -160,6 +169,8 @@ export default function RecipesPage() {
       setRecipeOptions([]);
       setUnsafeWarning(null);
       setCriteria("");
+      setAdjustment("");
+      setShowAdjustment(false);
     }
   };
 
@@ -234,16 +245,73 @@ export default function RecipesPage() {
         {/* Recipe Options */}
         {showResults && (
           <div className="space-y-6">
-            <Button
-              data-testid="button-back-to-search"
-              onClick={handleBack}
-              variant="outline"
-              size="lg"
-              className="text-lg"
-            >
-              <ArrowLeft className="w-5 h-5 mr-2" />
-              New Search
-            </Button>
+            <div className="flex gap-3">
+              <Button
+                data-testid="button-back-to-search"
+                onClick={handleBack}
+                variant="outline"
+                size="lg"
+                className="text-lg"
+              >
+                <ArrowLeft className="w-5 h-5 mr-2" />
+                New Search
+              </Button>
+              <Button
+                data-testid="button-show-adjustment"
+                onClick={() => setShowAdjustment(!showAdjustment)}
+                variant={showAdjustment ? "default" : "outline"}
+                size="lg"
+                className="text-lg"
+              >
+                <Search className="w-5 h-5 mr-2" />
+                {showAdjustment ? "Hide Adjustment" : "Adjust Search"}
+              </Button>
+            </div>
+
+            {/* Adjustment Input */}
+            {showAdjustment && (
+              <Card className="border-primary">
+                <CardHeader>
+                  <CardTitle className="text-xl">Adjust Your Search</CardTitle>
+                  <CardDescription className="text-base">
+                    Tell us what to change - like "no seafood" or "make it spicier"
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <form onSubmit={handleAdjust} className="space-y-4">
+                    <div className="relative">
+                      <Input
+                        data-testid="input-adjustment"
+                        value={adjustment}
+                        onChange={(e) => setAdjustment(e.target.value)}
+                        placeholder="e.g., no seafood, less spicy, vegetarian..."
+                        className="text-xl py-6 pr-4"
+                        disabled={generateMutation.isPending}
+                      />
+                    </div>
+                    <Button
+                      data-testid="button-apply-adjustment"
+                      type="submit"
+                      size="lg"
+                      className="w-full text-lg py-6"
+                      disabled={!adjustment.trim() || generateMutation.isPending}
+                    >
+                      {generateMutation.isPending ? (
+                        <>
+                          <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+                          Finding Better Recipes...
+                        </>
+                      ) : (
+                        <>
+                          <Search className="w-5 h-5 mr-2" />
+                          Find Better Recipes
+                        </>
+                      )}
+                    </Button>
+                  </form>
+                </CardContent>
+              </Card>
+            )}
 
             {unsafeWarning && (
               <Card className="border-yellow-500 bg-yellow-50 dark:bg-yellow-950">

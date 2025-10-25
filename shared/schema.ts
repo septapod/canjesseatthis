@@ -67,6 +67,7 @@ export type Recipe = typeof recipes.$inferSelect;
 
 export const generateRecipesRequestSchema = z.object({
   criteria: z.string().min(1, "Please enter what kind of recipe you're looking for"),
+  adjustment: z.string().optional(),
 });
 
 export type GenerateRecipesRequest = z.infer<typeof generateRecipesRequestSchema>;

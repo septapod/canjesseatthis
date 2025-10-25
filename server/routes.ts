@@ -121,8 +121,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const { criteria } = validation.data;
-      const result = await generateRecipeOptions(criteria);
+      const { criteria, adjustment } = validation.data;
+      const result = await generateRecipeOptions(criteria, adjustment);
       
       res.json(result);
     } catch (error) {

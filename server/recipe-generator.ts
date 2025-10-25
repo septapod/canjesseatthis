@@ -121,11 +121,19 @@ Return your response as JSON:
   ]
 }`;
 
-export async function generateRecipeOptions(criteria: string): Promise<{
+export async function generateRecipeOptions(criteria: string, adjustment?: string): Promise<{
   unsafeIngredientWarning: string | null;
   options: RecipeOption[];
 }> {
   try {
+    let userMessage = `I'm looking for recipe ideas for: ${criteria}`;
+    
+    if (adjustment) {
+      userMessage += `\n\nHowever, I'd like to adjust the search: ${adjustment}\n\nPlease take both the original criteria AND my adjustment into account when suggesting recipes.`;
+    } else {
+      userMessage += `\n\nPlease suggest 3-4 delicious recipe options that are safe for Jess.`;
+    }
+    
     const message = await anthropic.messages.create({
       model: RECIPE_MODEL,
       max_tokens: 2000,
@@ -133,9 +141,7 @@ export async function generateRecipeOptions(criteria: string): Promise<{
       messages: [
         {
           role: "user",
-          content: `I'm looking for recipe ideas for: ${criteria}
-
-Please suggest 3-4 delicious recipe options that are safe for Jess.`,
+          content: userMessage,
         },
       ],
     });
