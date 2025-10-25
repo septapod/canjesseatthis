@@ -76,8 +76,37 @@ export default function Home() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/food-checks"] });
+      setShowDeleteFor(null);
+      setDeleteConfirmId(null);
     },
   });
+
+  const handleMouseEnter = (id: string) => {
+    // Clear any existing timer
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+    }
+    
+    // Start 3-second timer
+    hoverTimerRef.current = setTimeout(() => {
+      setShowDeleteFor(id);
+    }, 3000);
+  };
+
+  const handleMouseLeave = () => {
+    // Clear timer if user stops hovering
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    setShowDeleteFor(null);
+  };
+
+  const confirmDelete = () => {
+    if (deleteConfirmId) {
+      deleteFoodCheckMutation.mutate(deleteConfirmId);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -294,8 +323,10 @@ export default function Home() {
                 {history.map((check) => (
                   <div
                     key={check.id}
-                    className="group cursor-pointer hover-elevate active-elevate-2 transition-all p-5 rounded-xl border border-border bg-card relative"
+                    className="cursor-pointer hover-elevate active-elevate-2 transition-all p-5 rounded-xl border border-border bg-card relative"
                     onClick={() => handleHistoryClick(check.foodName)}
+                    onMouseEnter={() => handleMouseEnter(check.id)}
+                    onMouseLeave={handleMouseLeave}
                     data-testid={`card-history-${check.id}`}
                   >
                     <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -314,17 +345,19 @@ export default function Home() {
                             Avoid
                           </Badge>
                         )}
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            deleteFoodCheckMutation.mutate(check.id);
-                          }}
-                          className="opacity-0 group-hover:opacity-40 hover:!opacity-100 transition-opacity ml-2"
-                          data-testid={`button-delete-${check.id}`}
-                          aria-label="Delete"
-                        >
-                          <Trash2 className="w-4 h-4 text-muted-foreground" />
-                        </button>
+                        {showDeleteFor === check.id && (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setDeleteConfirmId(check.id);
+                            }}
+                            className="opacity-40 hover:!opacity-100 transition-opacity ml-2"
+                            data-testid={`button-delete-${check.id}`}
+                            aria-label="Delete"
+                          >
+                            <Trash2 className="w-4 h-4 text-muted-foreground" />
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -338,6 +371,23 @@ export default function Home() {
       <footer className="text-center py-8 text-sm text-muted-foreground border-t mt-16">
         <p>Made with care for folks who love Jess 💚</p>
       </footer>
+
+      <AlertDialog open={deleteConfirmId !== null} onOpenChange={(open) => !open && setDeleteConfirmId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete this history item?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently remove this food check from your history. This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="button-cancel-delete">Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} data-testid="button-confirm-delete">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
