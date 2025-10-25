@@ -36,7 +36,7 @@ function Router() {
               onClick={() => setLocation("/recipes")}
             >
               <ChefHat className="w-5 h-5" />
-              Recipes
+              Recipe Maker
             </Button>
           </div>
         </div>

@@ -134,8 +134,21 @@ export default function RecipesPage() {
   };
 
   const handleSelectOption = (option: RecipeOption) => {
+    if (detailsMutation.isPending) return; // Prevent duplicate clicks
     setSelectedOption(option);
     detailsMutation.mutate(option);
+  };
+
+  const handleRecipeHistoryClick = (recipe: Recipe) => {
+    setRecipeDetails({
+      name: recipe.recipeName,
+      description: recipe.description,
+      ingredients: recipe.ingredients,
+      instructions: recipe.instructions,
+      groceryList: recipe.groceryList,
+    });
+    setRecipeOptions([]);
+    setUnsafeWarning(null);
   };
 
   const handleBack = () => {
@@ -157,14 +170,16 @@ export default function RecipesPage() {
       <div className="max-w-5xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex items-center gap-4">
-          <div className="bg-primary/10 p-4 rounded-full">
-            <ChefHat className="w-10 h-10 text-primary" />
-          </div>
+          <img 
+            src="/attached_assets/jesschef_1761372271905.png" 
+            alt="Jess as a chef" 
+            className="w-20 h-20 rounded-full"
+          />
           <div>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground">
-              Recipe Finder
+            <h1 className="text-3xl md:text-4xl font-bold text-foreground">
+              Recipe Maker
             </h1>
-            <p className="text-xl text-muted-foreground mt-1">
+            <p className="text-lg text-muted-foreground mt-1">
               Find delicious recipes that are safe for Jess
             </p>
           </div>
@@ -174,21 +189,21 @@ export default function RecipesPage() {
         {!showResults && !showDetails && (
           <Card>
             <CardHeader>
-              <CardTitle className="text-2xl">What would you like to make?</CardTitle>
-              <CardDescription className="text-lg">
-                Describe what you're looking for - like "breakfast food", "warm comfort meal", or "something using salmon"
+              <CardTitle className="text-xl">What would you like to make?</CardTitle>
+              <CardDescription className="text-base">
+                Describe what you're looking for
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleGenerate} className="space-y-4">
                 <div className="relative">
-                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-6 h-6" />
+                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
                   <Input
                     data-testid="input-recipe-criteria"
                     value={criteria}
                     onChange={(e) => setCriteria(e.target.value)}
-                    placeholder="e.g., breakfast with eggs, warm soup, cold dessert..."
-                    className="text-2xl py-8 pl-14 pr-4"
+                    placeholder="e.g., breakfast with eggs, warm soup..."
+                    className="text-xl py-6 pl-12 pr-4"
                     disabled={generateMutation.isPending}
                   />
                 </div>
@@ -196,17 +211,17 @@ export default function RecipesPage() {
                   data-testid="button-generate-recipes"
                   type="submit"
                   size="lg"
-                  className="w-full text-xl py-6"
+                  className="w-full text-lg py-6"
                   disabled={!criteria.trim() || generateMutation.isPending}
                 >
                   {generateMutation.isPending ? (
                     <>
-                      <Loader2 className="w-6 h-6 mr-3 animate-spin" />
+                      <Loader2 className="w-5 h-5 mr-2 animate-spin" />
                       Generating Recipes...
                     </>
                   ) : (
                     <>
-                      <ChefHat className="w-6 h-6 mr-3" />
+                      <ChefHat className="w-5 h-5 mr-2" />
                       Find Recipes
                     </>
                   )}
@@ -234,12 +249,12 @@ export default function RecipesPage() {
               <Card className="border-yellow-500 bg-yellow-50 dark:bg-yellow-950">
                 <CardContent className="pt-6">
                   <div className="flex items-start gap-3">
-                    <AlertCircle className="w-6 h-6 text-yellow-600 dark:text-yellow-400 flex-shrink-0 mt-1" />
+                    <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-400 flex-shrink-0 mt-1" />
                     <div>
-                      <p className="text-lg font-semibold text-yellow-900 dark:text-yellow-100">
+                      <p className="text-base font-semibold text-yellow-900 dark:text-yellow-100">
                         Ingredient Note
                       </p>
-                      <p className="text-lg text-yellow-800 dark:text-yellow-200 mt-1">
+                      <p className="text-base text-yellow-800 dark:text-yellow-200 mt-1">
                         {unsafeWarning}
                       </p>
                     </div>
@@ -249,32 +264,64 @@ export default function RecipesPage() {
             )}
 
             <div className="space-y-4">
-              <h2 className="text-3xl font-bold">Recipe Options</h2>
+              <h2 className="text-2xl font-bold">Choose Your Recipe</h2>
+              
+              {/* Loading State */}
+              {detailsMutation.isPending && (
+                <Card className="border-primary">
+                  <CardContent className="pt-6">
+                    <div className="flex flex-col items-center justify-center py-8 text-center">
+                      <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
+                      <p className="text-xl font-semibold text-foreground mb-2">
+                        Creating your recipe...
+                      </p>
+                      <p className="text-lg text-muted-foreground">
+                        This takes about 5-10 seconds
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              )}
+              
               <div className="grid gap-4">
                 {recipeOptions.map((option, index) => (
-                  <Card
+                  <button
                     key={index}
-                    className="hover-elevate active-elevate-2 cursor-pointer"
+                    className={`w-full text-left ${
+                      detailsMutation.isPending ? 'pointer-events-none opacity-60' : ''
+                    }`}
                     onClick={() => handleSelectOption(option)}
+                    disabled={detailsMutation.isPending}
+                    aria-disabled={detailsMutation.isPending}
                     data-testid={`card-recipe-option-${index}`}
                   >
-                    <CardHeader>
-                      <CardTitle className="text-2xl flex items-center gap-2">
-                        <CheckCircle2 className="w-6 h-6 text-green-600" />
-                        {option.name}
-                      </CardTitle>
-                      <CardDescription className="text-lg mt-2">
-                        {option.description}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="bg-green-50 dark:bg-green-950 p-4 rounded-lg">
-                        <p className="text-lg text-green-900 dark:text-green-100">
-                          <span className="font-semibold">Safe for Jess:</span> {option.whySafe}
-                        </p>
-                      </div>
-                    </CardContent>
-                  </Card>
+                    <Card
+                      className={`${
+                        !detailsMutation.isPending ? 'hover-elevate active-elevate-2 cursor-pointer' : ''
+                      } ${
+                        detailsMutation.isPending && selectedOption?.name === option.name
+                          ? 'border-primary'
+                          : ''
+                      }`}
+                    >
+                      <CardHeader>
+                        <CardTitle className="text-xl flex items-center gap-2">
+                          <CheckCircle2 className="w-5 h-5 text-green-600 flex-shrink-0" />
+                          {option.name}
+                        </CardTitle>
+                        <CardDescription className="text-base mt-1">
+                          {option.description}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="bg-green-50 dark:bg-green-950 p-3 rounded-lg">
+                          <p className="text-base text-green-900 dark:text-green-100">
+                            <span className="font-semibold">Safe for Jess:</span> {option.whySafe}
+                          </p>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </button>
                 ))}
               </div>
             </div>
@@ -297,18 +344,18 @@ export default function RecipesPage() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="text-4xl">{recipeDetails.name}</CardTitle>
-                <CardDescription className="text-xl mt-2">
+                <CardTitle className="text-2xl">{recipeDetails.name}</CardTitle>
+                <CardDescription className="text-base mt-2">
                   {recipeDetails.description}
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-8">
+              <CardContent className="space-y-6">
                 {/* Ingredients */}
                 <div>
-                  <h3 className="text-2xl font-bold mb-4">Ingredients</h3>
-                  <ul className="space-y-2" data-testid="list-ingredients">
+                  <h3 className="text-xl font-bold mb-3">Ingredients</h3>
+                  <ul className="space-y-1.5" data-testid="list-ingredients">
                     {recipeDetails.ingredients.map((ing, index) => (
-                      <li key={index} className="text-lg flex items-start gap-2">
+                      <li key={index} className="text-base flex items-start gap-2">
                         <span className="text-primary font-bold flex-shrink-0">•</span>
                         <span>
                           <span className="font-semibold">{ing.amount}</span> {ing.item}
@@ -320,11 +367,11 @@ export default function RecipesPage() {
 
                 {/* Instructions */}
                 <div>
-                  <h3 className="text-2xl font-bold mb-4">Instructions</h3>
-                  <ol className="space-y-4" data-testid="list-instructions">
+                  <h3 className="text-xl font-bold mb-3">Instructions</h3>
+                  <ol className="space-y-3" data-testid="list-instructions">
                     {recipeDetails.instructions.map((step, index) => (
-                      <li key={index} className="text-lg flex items-start gap-3">
-                        <span className="font-bold text-primary flex-shrink-0 min-w-[2rem]">
+                      <li key={index} className="text-base flex items-start gap-2">
+                        <span className="font-bold text-primary flex-shrink-0 min-w-[1.5rem]">
                           {index + 1}.
                         </span>
                         <span>{step}</span>
@@ -334,20 +381,20 @@ export default function RecipesPage() {
                 </div>
 
                 {/* Grocery List */}
-                <div className="bg-accent/30 rounded-xl p-6">
-                  <div className="flex items-center gap-3 mb-6">
-                    <ShoppingCart className="w-8 h-8 text-accent-foreground" />
-                    <h3 className="text-2xl font-bold text-accent-foreground">Grocery List</h3>
+                <div className="bg-accent/30 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-4">
+                    <ShoppingCart className="w-5 h-5 text-accent-foreground" />
+                    <h3 className="text-xl font-bold text-accent-foreground">Grocery List</h3>
                   </div>
-                  <div className="space-y-6" data-testid="grocery-list">
+                  <div className="space-y-4" data-testid="grocery-list">
                     {recipeDetails.groceryList.map((category, index) => (
                       <div key={index}>
-                        <h4 className="text-xl font-semibold text-accent-foreground mb-2">
+                        <h4 className="text-base font-semibold text-accent-foreground mb-1">
                           {category.category}
                         </h4>
-                        <ul className="space-y-1">
+                        <ul className="space-y-0.5">
                           {category.items.map((item, itemIndex) => (
-                            <li key={itemIndex} className="text-lg text-accent-foreground flex items-start gap-2">
+                            <li key={itemIndex} className="text-base text-accent-foreground flex items-start gap-2">
                               <span className="text-primary font-bold flex-shrink-0">•</span>
                               <span>{item}</span>
                             </li>
@@ -366,26 +413,25 @@ export default function RecipesPage() {
         {!showResults && !showDetails && recipeHistory.length > 0 && (
           <Card>
             <CardHeader>
-              <CardTitle className="text-2xl">Recent Recipes</CardTitle>
-              <CardDescription className="text-lg">
-                Previously generated recipes you can revisit
+              <CardTitle className="text-xl">Recipe Book</CardTitle>
+              <CardDescription className="text-base">
+                Click any recipe to view it again
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="space-y-3" data-testid="list-recipe-history">
+              <div className="space-y-2" data-testid="list-recipe-history">
                 {recipeHistory.slice(0, 5).map((recipe) => (
                   <div
                     key={recipe.id}
-                    className="p-4 border rounded-lg hover-elevate flex items-start justify-between"
+                    className="p-3 border rounded-lg hover-elevate active-elevate-2 cursor-pointer flex items-start justify-between"
                     onMouseEnter={() => handleMouseEnter(recipe.id)}
                     onMouseLeave={handleMouseLeave}
+                    onClick={() => handleRecipeHistoryClick(recipe)}
+                    data-testid={`recipe-history-${recipe.id}`}
                   >
                     <div className="flex-1">
-                      <h4 className="text-xl font-semibold">{recipe.recipeName}</h4>
-                      <p className="text-lg text-muted-foreground mt-1">{recipe.description}</p>
-                      <p className="text-sm text-muted-foreground mt-2">
-                        Search: {recipe.criteria}
-                      </p>
+                      <h4 className="text-base font-semibold">{recipe.recipeName}</h4>
+                      <p className="text-sm text-muted-foreground mt-0.5">{recipe.description}</p>
                     </div>
                     <button
                       onClick={(e) => {
