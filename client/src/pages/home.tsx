@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { CheckCircle2, XCircle, Lightbulb, Clock, Loader2, AlertCircle, Star, Trash2, Milk, Wheat, Candy, Fish, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,11 +8,25 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import type { FoodCheck, CheckFoodResponse, Favorite } from "@shared/schema";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentResult, setCurrentResult] = useState<CheckFoodResponse | null>(null);
   const [hasError, setHasError] = useState(false);
+  const [hoveredItem, setHoveredItem] = useState<string | null>(null);
+  const [showDeleteFor, setShowDeleteFor] = useState<string | null>(null);
+  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
+  const hoverTimerRef = useRef<NodeJS.Timeout | null>(null);
   const { toast } = useToast();
 
   const { data: history = [], isLoading: historyLoading } = useQuery<FoodCheck[]>({
