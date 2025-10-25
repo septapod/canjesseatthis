@@ -1,0 +1,332 @@
+import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Loader2, ChefHat, Search, ArrowLeft, ShoppingCart, CheckCircle2, AlertCircle } from "lucide-react";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import type { Recipe, GenerateRecipesResponse, RecipeDetails, RecipeOption } from "@shared/schema";
+import { useToast } from "@/hooks/use-toast";
+
+export default function RecipesPage() {
+  const [criteria, setCriteria] = useState("");
+  const [selectedOption, setSelectedOption] = useState<RecipeOption | null>(null);
+  const [recipeOptions, setRecipeOptions] = useState<RecipeOption[]>([]);
+  const [unsafeWarning, setUnsafeWarning] = useState<string | null>(null);
+  const [recipeDetails, setRecipeDetails] = useState<RecipeDetails | null>(null);
+  const { toast } = useToast();
+
+  const { data: recipeHistory = [] } = useQuery<Recipe[]>({
+    queryKey: ["/api/recipes"],
+  });
+
+  const generateMutation = useMutation({
+    mutationFn: async (criteria: string) => {
+      const response = await apiRequest("POST", "/api/generate-recipes", { criteria });
+      const data = await response.json() as GenerateRecipesResponse;
+      return data;
+    },
+    onSuccess: (data) => {
+      setRecipeOptions(data.options);
+      setUnsafeWarning(data.unsafeIngredientWarning || null);
+      setRecipeDetails(null);
+      setSelectedOption(null);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to generate recipes. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const detailsMutation = useMutation({
+    mutationFn: async (option: RecipeOption) => {
+      const response = await apiRequest("POST", "/api/get-recipe-details", {
+        criteria,
+        selectedRecipeName: option.name,
+        selectedRecipeDescription: option.description,
+      });
+      const data = await response.json() as RecipeDetails;
+      return data;
+    },
+    onSuccess: (data) => {
+      setRecipeDetails(data);
+      queryClient.invalidateQueries({ queryKey: ["/api/recipes"] });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to get recipe details. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const handleGenerate = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!criteria.trim()) return;
+    generateMutation.mutate(criteria);
+  };
+
+  const handleSelectOption = (option: RecipeOption) => {
+    setSelectedOption(option);
+    detailsMutation.mutate(option);
+  };
+
+  const handleBack = () => {
+    if (recipeDetails) {
+      setRecipeDetails(null);
+      setSelectedOption(null);
+    } else {
+      setRecipeOptions([]);
+      setUnsafeWarning(null);
+      setCriteria("");
+    }
+  };
+
+  const showResults = recipeOptions.length > 0 && !recipeDetails;
+  const showDetails = recipeDetails !== null;
+
+  return (
+    <div className="min-h-screen bg-background p-4 md:p-8">
+      <div className="max-w-5xl mx-auto space-y-6">
+        {/* Header */}
+        <div className="flex items-center gap-4">
+          <div className="bg-primary/10 p-4 rounded-full">
+            <ChefHat className="w-10 h-10 text-primary" />
+          </div>
+          <div>
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+              Recipe Finder
+            </h1>
+            <p className="text-xl text-muted-foreground mt-1">
+              Find delicious recipes that are safe for Jess
+            </p>
+          </div>
+        </div>
+
+        {/* Search Form */}
+        {!showResults && !showDetails && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-2xl">What would you like to make?</CardTitle>
+              <CardDescription className="text-lg">
+                Describe what you're looking for - like "breakfast food", "warm comfort meal", or "something using salmon"
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleGenerate} className="space-y-4">
+                <div className="relative">
+                  <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-6 h-6" />
+                  <Input
+                    data-testid="input-recipe-criteria"
+                    value={criteria}
+                    onChange={(e) => setCriteria(e.target.value)}
+                    placeholder="e.g., breakfast with eggs, warm soup, cold dessert..."
+                    className="text-2xl py-8 pl-14 pr-4"
+                    disabled={generateMutation.isPending}
+                  />
+                </div>
+                <Button
+                  data-testid="button-generate-recipes"
+                  type="submit"
+                  size="lg"
+                  className="w-full text-xl py-6"
+                  disabled={!criteria.trim() || generateMutation.isPending}
+                >
+                  {generateMutation.isPending ? (
+                    <>
+                      <Loader2 className="w-6 h-6 mr-3 animate-spin" />
+                      Generating Recipes...
+                    </>
+                  ) : (
+                    <>
+                      <ChefHat className="w-6 h-6 mr-3" />
+                      Find Recipes
+                    </>
+                  )}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Recipe Options */}
+        {showResults && (
+          <div className="space-y-6">
+            <Button
+              data-testid="button-back-to-search"
+              onClick={handleBack}
+              variant="outline"
+              size="lg"
+              className="text-lg"
+            >
+              <ArrowLeft className="w-5 h-5 mr-2" />
+              New Search
+            </Button>
+
+            {unsafeWarning && (
+              <Card className="border-yellow-500 bg-yellow-50 dark:bg-yellow-950">
+                <CardContent className="pt-6">
+                  <div className="flex items-start gap-3">
+                    <AlertCircle className="w-6 h-6 text-yellow-600 dark:text-yellow-400 flex-shrink-0 mt-1" />
+                    <div>
+                      <p className="text-lg font-semibold text-yellow-900 dark:text-yellow-100">
+                        Ingredient Note
+                      </p>
+                      <p className="text-lg text-yellow-800 dark:text-yellow-200 mt-1">
+                        {unsafeWarning}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            <div className="space-y-4">
+              <h2 className="text-3xl font-bold">Recipe Options</h2>
+              <div className="grid gap-4">
+                {recipeOptions.map((option, index) => (
+                  <Card
+                    key={index}
+                    className="hover-elevate active-elevate-2 cursor-pointer"
+                    onClick={() => handleSelectOption(option)}
+                    data-testid={`card-recipe-option-${index}`}
+                  >
+                    <CardHeader>
+                      <CardTitle className="text-2xl flex items-center gap-2">
+                        <CheckCircle2 className="w-6 h-6 text-green-600" />
+                        {option.name}
+                      </CardTitle>
+                      <CardDescription className="text-lg mt-2">
+                        {option.description}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="bg-green-50 dark:bg-green-950 p-4 rounded-lg">
+                        <p className="text-lg text-green-900 dark:text-green-100">
+                          <span className="font-semibold">Safe for Jess:</span> {option.whySafe}
+                        </p>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Recipe Details */}
+        {showDetails && recipeDetails && (
+          <div className="space-y-6">
+            <Button
+              data-testid="button-back-to-options"
+              onClick={handleBack}
+              variant="outline"
+              size="lg"
+              className="text-lg"
+            >
+              <ArrowLeft className="w-5 h-5 mr-2" />
+              Back to Options
+            </Button>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-4xl">{recipeDetails.name}</CardTitle>
+                <CardDescription className="text-xl mt-2">
+                  {recipeDetails.description}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-8">
+                {/* Ingredients */}
+                <div>
+                  <h3 className="text-2xl font-bold mb-4">Ingredients</h3>
+                  <ul className="space-y-2" data-testid="list-ingredients">
+                    {recipeDetails.ingredients.map((ing, index) => (
+                      <li key={index} className="text-lg flex items-start gap-2">
+                        <span className="text-primary font-bold flex-shrink-0">•</span>
+                        <span>
+                          <span className="font-semibold">{ing.amount}</span> {ing.item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Instructions */}
+                <div>
+                  <h3 className="text-2xl font-bold mb-4">Instructions</h3>
+                  <ol className="space-y-4" data-testid="list-instructions">
+                    {recipeDetails.instructions.map((step, index) => (
+                      <li key={index} className="text-lg flex items-start gap-3">
+                        <span className="font-bold text-primary flex-shrink-0 min-w-[2rem]">
+                          {index + 1}.
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                {/* Grocery List */}
+                <div className="bg-accent/30 rounded-xl p-6">
+                  <div className="flex items-center gap-3 mb-6">
+                    <ShoppingCart className="w-8 h-8 text-accent-foreground" />
+                    <h3 className="text-2xl font-bold text-accent-foreground">Grocery List</h3>
+                  </div>
+                  <div className="space-y-6" data-testid="grocery-list">
+                    {recipeDetails.groceryList.map((category, index) => (
+                      <div key={index}>
+                        <h4 className="text-xl font-semibold text-accent-foreground mb-2">
+                          {category.category}
+                        </h4>
+                        <ul className="space-y-1">
+                          {category.items.map((item, itemIndex) => (
+                            <li key={itemIndex} className="text-lg text-accent-foreground flex items-start gap-2">
+                              <span className="text-primary font-bold flex-shrink-0">•</span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* Recipe History */}
+        {!showResults && !showDetails && recipeHistory.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-2xl">Recent Recipes</CardTitle>
+              <CardDescription className="text-lg">
+                Previously generated recipes you can revisit
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3" data-testid="list-recipe-history">
+                {recipeHistory.slice(0, 5).map((recipe) => (
+                  <div
+                    key={recipe.id}
+                    className="p-4 border rounded-lg hover-elevate"
+                  >
+                    <h4 className="text-xl font-semibold">{recipe.recipeName}</h4>
+                    <p className="text-lg text-muted-foreground mt-1">{recipe.description}</p>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Search: {recipe.criteria}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+}

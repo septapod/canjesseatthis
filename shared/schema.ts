@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, boolean, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -45,3 +45,55 @@ export const insertFavoriteSchema = createInsertSchema(favorites).omit({
 
 export type InsertFavorite = z.infer<typeof insertFavoriteSchema>;
 export type Favorite = typeof favorites.$inferSelect;
+
+export const recipes = pgTable("recipes", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  criteria: text("criteria").notNull(),
+  recipeName: text("recipe_name").notNull(),
+  description: text("description").notNull(),
+  ingredients: jsonb("ingredients").notNull().$type<Array<{ item: string; amount: string }>>(),
+  instructions: text("instructions").array().notNull(),
+  groceryList: jsonb("grocery_list").notNull().$type<Array<{ category: string; items: string[] }>>(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const insertRecipeSchema = createInsertSchema(recipes).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertRecipe = z.infer<typeof insertRecipeSchema>;
+export type Recipe = typeof recipes.$inferSelect;
+
+export const generateRecipesRequestSchema = z.object({
+  criteria: z.string().min(1, "Please enter what kind of recipe you're looking for"),
+});
+
+export type GenerateRecipesRequest = z.infer<typeof generateRecipesRequestSchema>;
+
+export interface RecipeOption {
+  name: string;
+  description: string;
+  whySafe: string;
+}
+
+export interface GenerateRecipesResponse {
+  unsafeIngredientWarning: string | null;
+  options: RecipeOption[];
+}
+
+export interface RecipeDetails {
+  name: string;
+  description: string;
+  ingredients: Array<{ item: string; amount: string }>;
+  instructions: string[];
+  groceryList: Array<{ category: string; items: string[] }>;
+}
+
+export const getRecipeDetailsRequestSchema = z.object({
+  criteria: z.string().min(1),
+  selectedRecipeName: z.string().min(1),
+  selectedRecipeDescription: z.string().min(1),
+});
+
+export type GetRecipeDetailsRequest = z.infer<typeof getRecipeDetailsRequestSchema>;

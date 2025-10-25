@@ -1,4 +1,4 @@
-import { type FoodCheck, type InsertFoodCheck, type Favorite, type InsertFavorite, foodChecks, favorites } from "@shared/schema";
+import { type FoodCheck, type InsertFoodCheck, type Favorite, type InsertFavorite, type Recipe, type InsertRecipe, foodChecks, favorites, recipes } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -10,6 +10,8 @@ export interface IStorage {
   getFavorites(): Promise<Favorite[]>;
   deleteFavorite(id: string): Promise<void>;
   getFavoriteByName(foodName: string): Promise<Favorite | undefined>;
+  createRecipe(recipe: InsertRecipe): Promise<Recipe>;
+  getRecipes(): Promise<Recipe[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -57,6 +59,21 @@ export class DatabaseStorage implements IStorage {
       .from(favorites)
       .where(eq(favorites.foodName, foodName));
     return favorite || undefined;
+  }
+
+  async createRecipe(insertRecipe: InsertRecipe): Promise<Recipe> {
+    const [recipe] = await db
+      .insert(recipes)
+      .values(insertRecipe as any)
+      .returning();
+    return recipe;
+  }
+
+  async getRecipes(): Promise<Recipe[]> {
+    return await db
+      .select()
+      .from(recipes)
+      .orderBy(desc(recipes.createdAt));
   }
 }
 
