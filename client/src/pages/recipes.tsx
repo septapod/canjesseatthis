@@ -214,7 +214,7 @@ export default function RecipesPage() {
                     value={criteria}
                     onChange={(e) => setCriteria(e.target.value)}
                     placeholder="e.g., breakfast with eggs, warm soup..."
-                    className="text-xl py-6 pl-12 pr-4"
+                    className="text-2xl h-20 pl-12 pr-6 border-2 rounded-xl"
                     disabled={generateMutation.isPending}
                   />
                 </div>
@@ -285,7 +285,7 @@ export default function RecipesPage() {
                         value={adjustment}
                         onChange={(e) => setAdjustment(e.target.value)}
                         placeholder="e.g., no seafood, less spicy, vegetarian..."
-                        className="text-xl py-6 pr-4"
+                        className="text-2xl h-20 px-6 border-2 rounded-xl"
                         disabled={generateMutation.isPending}
                       />
                     </div>

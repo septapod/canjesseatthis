@@ -5,12 +5,12 @@
 <h1 align="center">Can Jess Eat This?</h1>
 
 <p align="center">
-  A food safety checker built with love for Jess — and designed so that <em>anyone</em> who cares about her can use it, no tech skills required.
+  An AI-powered food safety checker for someone with complex dietary needs — built to be usable by <em>everyone</em>, no tech skills required.
 </p>
 
 <p align="center">
   <a href="#what-is-this">What Is This?</a> &bull;
-  <a href="#jesss-allergies--dietary-needs">Jess's Allergies</a> &bull;
+  <a href="#how-it-works">How It Works</a> &bull;
   <a href="#how-to-use-it">How To Use It</a> &bull;
   <a href="#for-developers">For Developers</a> &bull;
   <a href="#license">License</a>
@@ -20,9 +20,9 @@
 
 ## What Is This?
 
-Jess has a long list of food allergies and dietary restrictions — some of them **life-threatening**. When the people who love her (parents, family, friends) want to feed her, cook for her, or pick something up at the store, it can be stressful to remember what's safe and what isn't.
+When someone has a combination of severe food allergies, intolerances, and dietary restrictions, it's hard for the people around them to keep track of what's safe. One wrong ingredient — even a hidden one — can mean a trip to the hospital.
 
-**Can Jess Eat This?** is a simple web app that answers that question instantly. Type in a food (like "gummy bears" or "salmon"), and the app tells you:
+**Can Jess Eat This?** is a web app that takes the guesswork out. Type in any food, and the app instantly tells you:
 
 - **YES** (safe!) or **NO** (not safe) — in big, clear text
 - **Why** it's safe or not — in plain language
@@ -33,32 +33,15 @@ Jess has a long list of food allergies and dietary restrictions — some of them
   <img src="attached_assets/jesshungry_1761348741208.png" alt="Jess holding a fork and knife, ready to eat!" width="180" />
 </p>
 
-The app was specifically designed for **older users (70+)** — with extra-large text, high contrast, and zero clutter. No accounts, no passwords, no confusing menus. Just type and tap.
+The app is designed with **accessibility at the core** — extra-large text, high contrast, and zero clutter. It works great for everyone from kids to grandparents. No accounts, no passwords, no confusing menus. Just type and tap.
 
 ---
 
-## Jess's Allergies & Dietary Needs
+## How It Works
 
-### SEVERE ALLERGIES (Life-Threatening)
+The app uses AI to check foods against a specific set of allergies and dietary restrictions. These are configured in the backend and include severe allergies, food intolerances, and lifestyle dietary choices.
 
-These foods can cause a **dangerous allergic reaction** and must be completely avoided:
-
-| Allergen | Details |
-|----------|---------|
-| **Dairy** | The most dangerous one. No milk, cheese, yogurt, butter, cream, whey, or casein — in any amount, in any form. |
-| **Walnuts** | Severe allergic reaction. |
-| **Mangos** | Severe allergic reaction. |
-| **Pineapple** | Severe allergic reaction. |
-
-### Dietary Restrictions
-
-| Restriction | What It Means |
-|-------------|---------------|
-| **No Gluten** | Jess has celiac disease / gluten sensitivity. No wheat, barley, rye, or malt. |
-| **Low Sugar** | Avoid high-sugar foods, candy, desserts, and anything with high-fructose corn syrup. |
-| **Ovo-Pescatarian** | No meat — except fish and seafood. Eggs are fine. No gelatin (it comes from beef or pork). |
-
-> **Quick rule of thumb:** If it's a simple whole food (fruit, vegetable, fish, eggs, rice), it's *probably* fine. If it's processed, packaged, or from a bakery — check first!
+When you search for a food, the AI analyzes its ingredients and preparation methods, then returns a clear safe/unsafe verdict with an explanation anyone can understand.
 
 ---
 
@@ -198,7 +181,7 @@ shared/
 
 ## Design Philosophy
 
-This app was built for people who might not be comfortable with technology — specifically parents and family members aged 70+. Every design choice reflects that:
+This app was built with accessibility as the top priority. It should be immediately usable by anyone — whether they're 8 or 80, tech-savvy or not:
 
 - **Extra-large text** — 2-3x bigger than a typical website
 - **High contrast** — easy to read in any lighting
@@ -213,7 +196,7 @@ This app was built for people who might not be comfortable with technology — s
 
 Contributions are welcome! If you'd like to improve the app, fix a bug, or add a feature, feel free to open an issue or submit a pull request.
 
-Please keep the **accessibility-first** philosophy in mind — any changes should maintain (or improve) the experience for non-technical, older users.
+Please keep the **accessibility-first** philosophy in mind — any changes should maintain (or improve) the experience for users of all ages and technical backgrounds.
 
 ---
 
