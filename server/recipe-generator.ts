@@ -5,7 +5,7 @@ const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
 });
 
-const RECIPE_MODEL = "claude-3-5-haiku-20241022";
+const RECIPE_MODEL = "claude-haiku-4-5-20251001";
 
 const RECIPE_GENERATION_SYSTEM_PROMPT = `You are a helpful recipe assistant for Jess, who has specific dietary restrictions and allergies.
 

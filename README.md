@@ -101,7 +101,7 @@ This section is for anyone who wants to run, modify, or contribute to the projec
 |-------|-----------|
 | Frontend | React, TypeScript, Tailwind CSS, Shadcn UI |
 | Backend | Express.js, Node.js |
-| AI | Anthropic Claude (3.5 Haiku) |
+| AI | Anthropic Claude (Haiku 4.5) |
 | Database | PostgreSQL with Drizzle ORM |
 | State | TanStack Query (React Query) |
 | Routing | Wouter |

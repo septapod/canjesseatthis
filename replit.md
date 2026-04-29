@@ -21,7 +21,7 @@ Help folks who love Jess (primarily 70-year-old parents) easily determine if gro
 
 ## Recent Changes
 - **2025-10-25**: Added Recipe Finder feature - generates safe recipe ideas with AI
-  * Uses Claude 3.5 Haiku to generate 3-4 recipe options based on user criteria
+  * Uses Claude Haiku 4.5 to generate 3-4 recipe options based on user criteria
   * Detects unsafe ingredients and suggests safe alternatives
   * Provides full recipes with ingredients, instructions, and categorized grocery lists
   * Stores recipe history in database for easy access
@@ -29,7 +29,7 @@ Help folks who love Jess (primarily 70-year-old parents) easily determine if gro
   * Delete functionality for both Food Checker history and Recipe history (3-second hover to reveal delete button)
 - **2025-10-24**: Changed "Learn for Next Time" to "Tips and Alternatives" with enhanced AI focus on suggesting safe alternatives
 - **2025-10-24**: Initial project setup with schema and frontend components
-- Added Anthropic API integration for AI-powered food analysis (Claude 3.5 Haiku)
+- Added Anthropic API integration for AI-powered food analysis (Claude Haiku 4.5)
 - Created simple, accessible UI optimized for senior users
 - **Database Migration**: Migrated from in-memory storage to PostgreSQL with Drizzle ORM for persistent data
 - **AI Prompt Enhancement**: Strengthened prompt to correctly identify gelatin (from beef/pork) as non-pescatarian and high-sugar foods as unsafe
@@ -40,7 +40,7 @@ Help folks who love Jess (primarily 70-year-old parents) easily determine if gro
 ### Tech Stack
 - **Frontend**: React, TypeScript, Tailwind CSS, Shadcn UI
 - **Backend**: Express.js, Node.js
-- **AI**: Anthropic Claude (3.5 Haiku model for cost-effective analysis)
+- **AI**: Anthropic Claude (Haiku 4.5 model for cost-effective analysis)
 - **Database**: PostgreSQL with Drizzle ORM for persistent storage
 - **Routing**: Wouter for client-side routing
 - **State Management**: TanStack Query for server state
